@@ -1,0 +1,45 @@
+.avatarOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.walkBadge {
+  position: fixed;
+  bottom: 42px;
+  right: 28px;
+  z-index: 21;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(7, 6, 10, 0.78);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  backdrop-filter: blur(8px);
+}
+
+.pulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px var(--glow-primary-strong);
+}
+
+@media (max-width: 960px) {
+  .avatarOverlay {
+    opacity: 0.85;
+  }
+
+  .walkBadge {
+    display: none;
+  }
+}

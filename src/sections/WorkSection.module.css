@@ -1,0 +1,126 @@
+.work {
+  overflow: hidden;
+}
+
+.workTabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--container-color);
+  border-radius: 4rem;
+  padding: 0.6rem 1.25rem;
+  width: fit-content;
+  margin: 0 auto 3.5rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 3rem;
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.tabBtnActive {
+  color: var(--first-color);
+  background-color: hsla(var(--hue), 60%, 64%, 0.1);
+}
+
+.workContent {
+  position: relative;
+  display: grid;
+  row-gap: 2.5rem;
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+.workLine {
+  display: none;
+}
+
+.workCard {
+  display: grid;
+  row-gap: 0.85rem;
+}
+
+.workData {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.workTitle {
+  font-size: var(--h3-font-size);
+  color: var(--title-color);
+}
+
+.workSubtitle {
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  color: var(--first-color);
+}
+
+.workYear {
+  font-family: var(--second-font);
+  font-size: var(--smaller-font-size);
+  font-weight: 600;
+  color: var(--title-color);
+  margin-top: 0.2rem;
+}
+
+.workDesc {
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+@media screen and (min-width: 768px) {
+  .workContent {
+    padding-block: 1rem;
+  }
+
+  .workLine {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      var(--first-color-alt-2) 0%,
+      var(--first-color) 75%,
+      transparent 100%
+    );
+  }
+
+  .workLine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--first-color);
+    box-shadow: 0 0 18px var(--first-color);
+  }
+
+  .workCard {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 4.5rem;
+    align-items: start;
+  }
+
+  .workData {
+    text-align: right;
+  }
+}

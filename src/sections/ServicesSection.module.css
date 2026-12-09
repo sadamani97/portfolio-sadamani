@@ -1,0 +1,131 @@
+.services {
+  overflow: hidden;
+}
+
+.servicesContainer {
+  display: grid;
+  row-gap: 2rem;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 455px;
+  background-color: var(--container-color);
+  border-radius: 3rem;
+  padding: 2.25rem 1.75rem 3.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.blobLeft {
+  width: 180px;
+  height: 180px;
+  top: -4rem;
+  left: -4rem;
+}
+
+.blobRight {
+  width: 180px;
+  height: 180px;
+  top: -4rem;
+  right: -4rem;
+}
+
+.cardTitle {
+  position: relative;
+  z-index: 1;
+  font-size: var(--h2-font-size);
+  margin-bottom: 0.75rem;
+}
+
+.cardDesc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.infoWrapper {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: max-height 0.4s ease, margin-top 0.4s ease;
+  max-height: 0;
+  margin-top: 0;
+}
+
+.infoWrapperOpen {
+  max-height: 520px;
+  margin-top: 1.5rem;
+}
+
+.listTitle {
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  color: var(--first-color);
+  margin-bottom: 0.85rem;
+}
+
+.pillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pill {
+  font-family: var(--second-font);
+  font-size: 0.72rem;
+  color: var(--title-color);
+  padding: 0.45rem 0.85rem;
+  border-radius: 2rem;
+  border: 1px solid var(--first-color);
+  background-color: hsla(var(--hue), 60%, 64%, 0.06);
+}
+
+.servicesButton {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.85rem;
+  border: 2px solid var(--first-color);
+  background-color: var(--body-color);
+  color: var(--first-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.35s ease, box-shadow 0.3s ease;
+}
+
+.servicesButton:hover {
+  box-shadow: 0 0 18px hsla(255, 60%, 64%, 0.6);
+}
+
+.servicesButtonRotated {
+  transform: rotate(-180deg);
+}
+
+@media screen and (min-width: 768px) {
+  .servicesContainer {
+    grid-template-columns: repeat(2, 350px);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 1150px) {
+  .servicesContainer {
+    grid-template-columns: repeat(2, 455px);
+    column-gap: 5rem;
+  }
+
+  .card {
+    border-radius: 4rem;
+    padding: 2.5rem 2.25rem 4rem;
+  }
+}

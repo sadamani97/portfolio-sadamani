@@ -1,0 +1,93 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.orbitalStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem;
+}
+
+.orbitalRing {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--border-glass);
+  pointer-events: none;
+  animation: spinOrbit 28s linear infinite;
+}
+
+@keyframes spinOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.canvasBox {
+  position: relative;
+  width: min(clamp(270px, 34vw, 410px), 82vw);
+  height: min(clamp(330px, 44vw, 480px), 98vw);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-primary);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.figTag {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-primary-alpha);
+  border: 1px solid var(--border-glass);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-secondary-glass);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(12px);
+}
+
+.switchBtn {
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.switchBtn:hover {
+  color: var(--text-primary);
+}
+
+.switchBtnActive {
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 0 18px var(--glow-crimson);
+}

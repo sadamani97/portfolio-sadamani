@@ -1,0 +1,83 @@
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(7, 6, 10, 0.65) 100%
+  );
+}
+
+.topBar,
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: var(--cinema-bar-height);
+  z-index: 60;
+  background: #040306;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  border-color: var(--border-glass);
+}
+
+.topBar {
+  top: 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.bottomBar {
+  bottom: 0;
+  border-top: 1px solid var(--border-glass);
+}
+
+.recIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-primary);
+}
+
+.recDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-ember);
+  box-shadow: 0 0 8px var(--accent-ember);
+}
+
+.progressTrack {
+  flex: 1;
+  max-width: 260px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 16px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transition: width 80ms linear;
+}
+
+@media (max-width: 640px) {
+  .topBar,
+  .bottomBar {
+    padding: 0 12px;
+    font-size: 0.6rem;
+  }
+
+  .progressTrack {
+    max-width: 100px;
+  }
+}

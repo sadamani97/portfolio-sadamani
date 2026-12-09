@@ -1,0 +1,97 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 3rem;
+}
+
+.contactTop {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.contactTitle {
+  margin-bottom: 0.75rem;
+}
+
+.contactSubtitle {
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  margin-bottom: 2rem;
+}
+
+.contactGrid {
+  display: grid;
+  row-gap: 2.5rem;
+  text-align: center;
+  margin-bottom: 4.5rem;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.infoLabel {
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  color: var(--first-color);
+  margin-bottom: 0.25rem;
+}
+
+.infoValue {
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+}
+
+.arrowLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: var(--small-font-size);
+  color: var(--title-color);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.arrowLink:hover {
+  color: var(--first-color);
+  transform: translateX(0.25rem);
+}
+
+.footer {
+  position: relative;
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.copyText {
+  font-family: var(--second-font);
+  font-size: var(--smaller-font-size);
+  color: var(--text-color);
+}
+
+.copyText span {
+  color: var(--first-color);
+}
+
+.footerBlob {
+  width: 200px;
+  height: 200px;
+  bottom: -6rem;
+  right: -4rem;
+}
+
+@media screen and (min-width: 1150px) {
+  .contactGrid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 3rem;
+    text-align: left;
+  }
+
+  .arrowLink {
+    justify-content: flex-start;
+  }
+}

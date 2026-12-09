@@ -1,0 +1,130 @@
+.highlights {
+  overflow: hidden;
+}
+
+.marqueeContainer {
+  position: relative;
+  display: grid;
+  row-gap: 1.75rem;
+  overflow: hidden;
+  padding-block: 0.5rem;
+}
+
+.marqueeContainer::before,
+.marqueeContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marqueeContainer::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--body-color) 0%, transparent 100%);
+}
+
+.marqueeContainer::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--body-color) 0%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scrollMarquee 22s linear infinite;
+}
+
+.trackReverse {
+  animation-direction: reverse;
+  animation-delay: -1s;
+}
+
+.marqueeContainer:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  background-color: var(--container-color);
+  border-radius: 3rem;
+  padding: 1.75rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.cardBlob {
+  width: 160px;
+  height: 160px;
+  bottom: -4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cardHeader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.badgeCircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: hsla(var(--hue), 60%, 64%, 0.14);
+  border: 1px solid var(--first-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--second-font);
+  font-size: var(--small-font-size);
+  font-weight: 700;
+  color: var(--first-color);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--first-color);
+}
+
+.cardTitle {
+  position: relative;
+  z-index: 1;
+  font-size: var(--normal-font-size);
+  margin-bottom: 0.45rem;
+}
+
+.cardDesc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--small-font-size);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+@media screen and (min-width: 1150px) {
+  .card {
+    width: 370px;
+    border-radius: 4rem;
+    padding: 2rem;
+  }
+}
